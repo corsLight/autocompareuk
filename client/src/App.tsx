@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
+import { CompareProvider } from "@/contexts/compare-context";
 import { Navbar } from "@/components/navbar";
 import Home from "@/pages/home";
 import CarDetail from "@/pages/car-detail";
@@ -28,11 +29,13 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
-          <div className="min-h-screen bg-background">
-            <Navbar />
-            <Router />
-          </div>
-          <Toaster />
+          <CompareProvider>
+            <div className="min-h-screen bg-background">
+              <Navbar />
+              <Router />
+            </div>
+            <Toaster />
+          </CompareProvider>
         </TooltipProvider>
       </ThemeProvider>
     </QueryClientProvider>

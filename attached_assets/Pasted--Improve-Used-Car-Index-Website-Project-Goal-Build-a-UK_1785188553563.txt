@@ -1,0 +1,311 @@
+# Improve Used Car Index Website
+
+## Project Goal
+
+Build a UK used car research platform that acts as a comprehensive dictionary of previous car models. Rather than simply listing cars for sale, the website should allow users to research every generation, trim level and engine variant of a model, compare them objectively, and determine whether current used market prices represent good value.
+
+## Current Issues
+
+The **Compare** functionality is currently not working.
+
+Please investigate and implement:
+
+* The **Compare** button in the navigation bar.
+* The **Compare** button on every individual car listing.
+* A comparison state that persists while browsing (local storage or session storage).
+* The ability to add multiple cars to a comparison list.
+* A dedicated comparison page displaying specifications side-by-side.
+
+---
+
+# Vehicle Data Structure
+
+Rather than treating every listing as a completely separate car, organise data using a hierarchy.
+
+Manufacturer
+
+* BMW
+
+Model
+
+* 3 Series
+
+Generation
+
+* E90 (2005-2012)
+
+Variants / Trim Levels
+
+* 318i
+* 320i
+* 325i
+* 330i
+* 335i
+
+Each trim should contain its own specifications including:
+
+* Engine
+* Fuel type
+* Engine size
+* Power (bhp)
+* Torque
+* Transmission
+* Drivetrain
+* MPG
+* 0-60 mph
+* Top speed
+* CO₂ emissions
+* Insurance group
+* Kerb weight
+* Boot capacity
+* Towing capacity (where applicable)
+
+Each trim should also include:
+
+* Average UK used price
+* Price range (minimum to maximum)
+* Number of current listings
+* Value score
+* Reliability score
+* Performance score
+* Overall rating
+
+---
+
+# Used Market Information
+
+For every trim level calculate an estimated average used value.
+
+Potential data sources include:
+
+* AutoTrader
+* Motors
+* CarGurus
+* Parkers
+* eBay Motors
+
+The backend should normalise prices to produce:
+
+* Average asking price
+* Lowest advertised price
+* Highest advertised price
+* Price trend
+* Estimated fair value
+
+Display a value indicator such as:
+
+* Excellent Value
+* Good Value
+* Fair Price
+* Slightly Overpriced
+* Expensive
+
+---
+
+# Ownership Information
+
+Each vehicle should also include ownership data that buyers commonly research.
+
+Examples:
+
+## Running Costs
+
+* Annual road tax (Vehicle Excise Duty)
+* Typical fuel economy
+* Estimated annual fuel cost
+* Insurance group
+* MOT pass rate (future enhancement)
+
+## Maintenance
+
+Estimated repair costs for common jobs:
+
+* Clutch replacement
+* Timing belt/chain
+* Water pump
+* Brake discs & pads
+* Suspension components
+* Service cost
+
+Display approximate UK repair price ranges.
+
+---
+
+# Common Issues
+
+Every engine and trim should have a section listing known issues.
+
+Example:
+
+BMW E90 335i
+
+Common issues
+
+* High-pressure fuel pump failures
+* Injector failures
+* Turbo wastegate rattle
+* Electric water pump failure
+* Carbon build-up
+
+Each issue should include:
+
+* Severity
+* Approximate repair cost
+* Typical mileage when it occurs
+* Frequency
+* Recommendation
+
+This information should contribute to the reliability rating.
+
+---
+
+# Rating System
+
+Generate an overall score out of 10 using weighted categories.
+
+Example:
+
+Performance – 30%
+
+Reliability – 30%
+
+Running Costs – 15%
+
+Equipment – 10%
+
+Used Value – 15%
+
+Display:
+
+Overall Score
+
+8.6 / 10
+
+and individual category scores.
+
+---
+
+# Search
+
+Improve search functionality to support:
+
+* Manufacturer search
+* Model search
+* Engine code search
+* Trim search
+
+Include autocomplete suggestions.
+
+Example:
+
+BMW
+
+↓
+
+3 Series
+
+↓
+
+E90
+
+↓
+
+335i
+
+---
+
+# Filters
+
+Allow filtering by:
+
+* Manufacturer
+* Year
+* Generation
+* Fuel type
+* Engine size
+* Transmission
+* Drivetrain
+* Horsepower
+* Reliability
+* Overall rating
+* Price
+* Body style
+
+---
+
+# Comparison Tool
+
+Implement a fully functional comparison system.
+
+Users should be able to compare several vehicles simultaneously.
+
+Display side-by-side comparisons for:
+
+* Specifications
+* Running costs
+* Reliability
+* Repair costs
+* Common issues
+* Used values
+* Performance
+* Overall rating
+
+Optionally allow users to prioritise categories using weighting sliders such as:
+
+* Performance
+* Reliability
+* Running costs
+* Practicality
+* Value for money
+
+The recommendation engine should recalculate rankings based on these preferences.
+
+---
+
+# Backend Structure
+
+Design the backend to make future expansion straightforward.
+
+Suggested schema:
+
+Manufacturer
+
+→ Models
+
+→ Generations
+
+→ Trim Levels
+
+→ Specifications
+
+→ Market Prices
+
+→ Ownership Costs
+
+→ Reliability Data
+
+→ Common Issues
+
+→ Reviews
+
+Begin with a curated JSON dataset covering the most popular UK used cars, then later replace or supplement this with API integrations or scraping pipelines.
+
+---
+
+# Future Features
+
+* User accounts and favourites
+* Saved comparisons
+* Price history charts
+* Depreciation graphs
+* AI recommendations ("Cars similar to this")
+* Reliability trends by mileage
+* MOT history integration
+* Recall information
+* Owner reviews
+* Expert reviews
+* Image galleries
+* Buying guides
+* Cost-of-ownership calculator
+
+The website should feel like a searchable encyclopaedia for used cars, combining objective technical specifications, ownership information, market pricing and reliability into a single resource that helps users make informed purchasing decisions.

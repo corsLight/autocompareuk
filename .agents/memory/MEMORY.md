@@ -1,0 +1,3 @@
+- [Query param serialization](query-params.md) — buildQueryUrl() in queryClient.ts serializes queryKey arrays: objects→individual params, strings→`sort=`, arrays→`ids=comma,joined`
+- [Compare context](compare-context.md) — CompareProvider uses localStorage (key "car-compare-list"), must wrap Navbar+pages in App.tsx; useCompare() throws if used outside provider
+- [Common issues storage](common-issues.md) — commonIssues stored as jsonb/$type<CommonIssue[]> on cars table; in MemStorage typed as Car property directly, no join needed

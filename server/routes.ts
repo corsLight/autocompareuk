@@ -10,11 +10,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/cars", async (req, res) => {
     try {
       const filters: CarFilters = {
-        search: req.query.search as string | undefined,
-        make: req.query.make as string | undefined,
-        fuelType: req.query.fuelType as string | undefined,
-        bodyType: req.query.bodyType as string | undefined,
-        drivetrain: req.query.drivetrain as string | undefined,
+        search: (req.query.search as string) || undefined,
+        make: (req.query.make as string) || undefined,
+        fuelType: (req.query.fuelType as string) || undefined,
+        bodyType: (req.query.bodyType as string) || undefined,
+        drivetrain: (req.query.drivetrain as string) || undefined,
+        generation: (req.query.generation as string) || undefined,
         minPrice: req.query.minPrice ? parseInt(req.query.minPrice as string) : undefined,
         maxPrice: req.query.maxPrice ? parseInt(req.query.maxPrice as string) : undefined,
         minHorsepower: req.query.minHorsepower ? parseInt(req.query.minHorsepower as string) : undefined,
@@ -25,8 +26,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         maxYear: req.query.maxYear ? parseInt(req.query.maxYear as string) : undefined,
       };
 
-      const sort = req.query.sort as SortOption | undefined;
-
+      const sort = (req.query.sort as SortOption) || undefined;
       const cars = await storage.getCars(filters, sort);
       res.json(cars);
     } catch (error) {
@@ -35,11 +35,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // GET /api/cars/compare - Get multiple cars for comparison
+  // GET /api/cars/compare - Get multiple cars for comparison (must come before /:id)
   app.get("/api/cars/compare", async (req, res) => {
     try {
-      const ids = (req.query.ids as string)?.split(",") || [];
-      
+      const ids = (req.query.ids as string)?.split(",").filter(Boolean) || [];
+
       if (ids.length === 0) {
         return res.status(400).json({ error: "No car IDs provided" });
       }
@@ -56,7 +56,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/cars/:id", async (req, res) => {
     try {
       const car = await storage.getCarById(req.params.id);
-      
+
       if (!car) {
         return res.status(404).json({ error: "Car not found" });
       }
@@ -137,6 +137,5 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   const httpServer = createServer(app);
-
   return httpServer;
 }
